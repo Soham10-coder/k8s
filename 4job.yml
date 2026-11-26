@@ -1,0 +1,16 @@
+kind: Job
+apiVersion: batch/v1
+metadata:
+  name: demojob
+spec:
+  completions: 1
+  parallelism: 1
+  template:
+    metadata:
+      name: job-pod
+    spec:
+      containers:
+      - name: job-cont
+        image: busybox:latest
+        command: ["sh", "-c", "echo hello logs && sleep 10"]
+      restartPolicy: OnFailure
