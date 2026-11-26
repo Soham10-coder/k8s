@@ -1,0 +1,49 @@
+kind: CronJob
+apiVersion: batch/v1
+metadata:
+  name: cronjob
+spec:
+  schedule: "*/1 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  timeZone: "Asia/Kolkata"
+  startingDeadlineSeconds: 30           # Max seconds a missed Job can still start late
+  jobTemplate:
+    spec:
+      completions: 1
+      parallelism: 1
+      backoffLimit: 2                   # Retries up to 2 times if the container fails
+      activeDeadlineSeconds: 50         # Terminates the Job if it runs longer than 90s
+      template:
+        metadata:
+          name: cronjob-pod
+        spec:
+          containers:
+          - name: cron-cont
+            image: busybox:latest
+            command:
+            - /bin/sh
+            - -c
+            - |
+              echo "backup started"
+              mkdir -p /data
+              touch /data/sb
+              mkdir -p /backup
+              cp -r /data/ /backup
+              echo "backup completed"
+            volumeMounts:
+              - name: datavol
+                mountPath: /data
+              - name: backupvol
+                mountPath: /backup
+          restartPolicy: OnFailure
+          volumes:
+            - name: datavol
+              hostPath:
+                path: /datavol
+                type: DirectoryOrCreate
+            - name: backupvol
+              hostPath:
+                path: /mnt/backupvol
+                type: DirectoryOrCreate
