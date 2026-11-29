@@ -14,7 +14,7 @@ spec:
       completions: 1
       parallelism: 1
       backoffLimit: 2                   # Retries up to 2 times if the container fails
-      activeDeadlineSeconds: 50         # Terminates the Job if it runs longer than 90s
+      activeDeadlineSeconds: 50         # Terminates the Job if it runs longer than 50s
       template:
         metadata:
           name: cronjob-pod
