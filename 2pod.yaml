@@ -2,7 +2,9 @@ kind: Pod
 apiVersion: v1
 metadata:
   name: pod1
-  namespace: ns1
+ # namespace: ns1
+  labels:
+    app: nginx
 spec:
   containers:
   - name: cont1
