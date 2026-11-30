@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: dep1
+  name: dep1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notesapp
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: notesapp
+    spec:
+      containers:
+      - image: sohambagade/djangonotesapp:1
+        name: djangonotesapp
+        ports:
+        -  containerPort: 8000
+        resources: {}
+status: {}

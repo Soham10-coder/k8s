@@ -1,0 +1,11 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: notesvc
+spec:
+  selector:
+    app: notesapp
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
