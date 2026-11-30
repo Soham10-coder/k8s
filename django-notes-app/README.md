@@ -1,30 +1,53 @@
-# Simple Notes App
-This is a simple notes app built with React and Django.
+## 🐳 Build Docker Image *(Optional)*
 
-## Requirements
-1. Python 3.9
-2. Node.js
-3. React
+You can build the Docker image locally, or use the pre-built image available on Docker Hub.
 
-## Installation
-1. Clone the repository
-```
-git clone https://github.com/LondheShubham153/django-notes-app.git
+```bash
+docker build -t sohambagade/djangonotesapp:1 .
 ```
 
-2. Build the app
-```
-docker build -t notes-app .
+> 💡 **Note:** A pre-built image `sohambagade/djangonotesapp:1` is already available, so building the image locally is optional.
+
+---
+
+## ☸️ Deploy on Kubernetes
+
+Deploy the application using the Kubernetes manifest files:
+
+```bash
+kubectl apply -f deployment.yml
+kubectl apply -f svc.yml
 ```
 
-3. Run the app
+---
+
+## 🔍 Verify Deployment
+
+Check the status of your Pods, Services, and Endpoints to ensure the application is running successfully:
+
+```bash
+kubectl get pods,svc,endpoints
 ```
-docker run -d -p 8000:8000 notes-app:latest
+
+---
+
+## 🌐 Access the Application
+
+Forward the Kubernetes Service port to expose the application on port `8000`:
+
+```bash
+kubectl port-forward service/notesvc 8000:8000 --address=0.0.0.0
 ```
 
-## Nginx
+Once port forwarding is running, access the application using:
 
-Install Nginx reverse proxy to make this application available
+- **Local access:** `http://localhost:8000`
+- **EC2 access:** `http://<YOUR-EC2-PUBLIC-IP>:8000`
 
-`sudo apt-get update`
-`sudo apt install nginx`
+> ⚠️ **EC2 Note:** If accessing the application remotely, ensure your EC2 Security Group allows inbound traffic on port `8000`.
+
+---
+
+<p align="center">
+  <b>🚀 Django Notes App deployed on Kubernetes!</b>
+</p>
